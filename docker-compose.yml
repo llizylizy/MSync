@@ -1,0 +1,15 @@
+services:
+  msync:
+    build: .
+    container_name: msync
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - MSYNC_DATA_DIR=/data
+      # Optional: provide a fixed 64-char hex key; otherwise auto-generated into /data/.master.key
+      # - MSYNC_MASTER_KEY=
+    volumes:
+      - ./data:/data

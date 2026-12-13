@@ -1,0 +1,24 @@
+{
+  "name": "msync",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "packages/plugins/*"
+  ],
+  "scripts": {
+    "dev": "npm run build:libs && concurrently \"npm --workspace=@msync/server run dev\" \"npm --workspace=@msync/web run dev\"",
+    "build:libs": "npm --workspace=@msync/shared run build && npm --workspace=@msync/plugin-spotify run build && npm --workspace=@msync/plugin-netease run build && npm --workspace=@msync/plugin-youtube-music run build && npm --workspace=@msync/plugin-qq-music run build",
+    "build": "npm run build:libs && npm --workspace=@msync/server run build && npm --workspace=@msync/web run build",
+    "start": "node packages/server/dist/index.js",
+    "typecheck": "npm --workspace=@msync/shared run typecheck && npm --workspace=@msync/plugin-spotify run typecheck && npm --workspace=@msync/plugin-netease run typecheck && npm --workspace=@msync/plugin-youtube-music run typecheck && npm --workspace=@msync/plugin-qq-music run typecheck && npm --workspace=@msync/server run typecheck && npm --workspace=@msync/web run typecheck",
+    "test": "npm run build:libs && npm --workspace=@msync/server run test"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "concurrently": "^9.1.2",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  }
+}
